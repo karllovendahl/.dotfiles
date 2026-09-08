@@ -1,0 +1,18 @@
+[Unit]
+Description=Kanata keyboard remapper
+Documentation=https://github.com/jtroo/kanata
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/kanata --cfg /etc/kanata/kanata.kbd --no-wait
+Restart=on-failure
+RestartSec=3
+
+# Needs root for /dev/uinput
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=multi-user.target
