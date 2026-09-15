@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# Kill Waybar and let Sway start a fresh one
+pkill -x waybar 2>/dev/null || true
+exec swaymsg reload
