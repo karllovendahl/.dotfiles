@@ -73,6 +73,8 @@ local server_settings = {
     },
   },
   ruby_lsp = {
+    -- Run through direnv to pick up .envrc
+    cmd = { "direnv", "exec", ".", "ruby-lsp" },
     init_options = {
       formatter = "syntax_tree",
       addonSettings = {
