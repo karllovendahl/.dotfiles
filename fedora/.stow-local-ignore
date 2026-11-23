@@ -1,0 +1,4 @@
+# Installed by fedora-install.sh
+^/etc
+^/README.*
+\.git
