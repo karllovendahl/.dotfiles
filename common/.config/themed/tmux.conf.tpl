@@ -1,0 +1,21 @@
+# Rendered by theme-render
+set -g @powerkit_plugins 'external(""|"$(date +%H:%M)"|"{{ overlay }}"|"{{ overlay }}"|"5")'
+set -g @powerkit_active_window_fg '{{ on_focus_fill }}'
+set -g @powerkit_inactive_window_fg '{{ foreground }}'
+# Copy mode
+set -g mode-style 'fg={{ on_accent }},bg={{ accent }}'
+set -g copy-mode-match-style 'fg={{ foreground }},bg={{ match_fill }}'
+set -g copy-mode-current-match-style 'fg={{ on_accent }},bg={{ color3 }},bold'
+# Clock, pane numbers, tree and copy mode UI
+set -gq clock-mode-colour '{{ foreground }}'
+set -gq display-panes-active-colour '{{ foreground }}'
+set -gq display-panes-colour '{{ muted }}'
+set -gq display-panes-border-style 'fg={{ line }}'
+set -gq copy-mode-mark-style 'fg={{ foreground }},bg={{ line }}'
+set -gq copy-mode-line-number-style 'fg={{ muted }}'
+set -gq copy-mode-current-line-number-style 'fg={{ foreground }}'
+set -gq switch-mode-match-style 'fg={{ foreground }},bg={{ match_fill }}'
+set -gq tree-mode-border-style 'fg={{ line }}'
+set -gq tree-mode-preview-style 'fg=#{?#{||:#{&&:#{pane_format},#{pane_active}},#{&&:#{window_format},#{window_active}}},{{ foreground }},{{ muted }}}'
+set -gq pane-scrollbars-style 'bg={{ overlay }},fg={{ muted }},width=1,pad=0'
+set -gq fill-character '#{?is_inside,#[bg={{ overlay }}] ,#[fg={{ line }}]#[acs]~}'
