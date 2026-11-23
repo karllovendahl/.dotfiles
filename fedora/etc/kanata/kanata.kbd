@@ -1,15 +1,14 @@
-;; System-wide keyboard remapping for Fedora.
 ;;
-;; Caps Lock behaves like Escape when tapped and Left Control when held. All
-;; other keys pass through unchanged. `tap-hold-press` activates Control early
-;; when Caps Lock is chorded with another key, which keeps shortcuts responsive.
+;; Caps Lock: Escape on tap, Control on hold
 
 (defcfg
   process-unmapped-keys yes
+  ;; Physical keyboard only
+  linux-dev-names-include "AT Translated Set 2 keyboard"
 )
 
 (defsrc
-  caps grv ralt 4
+  caps grv ralt 4 rmet
 )
 
 (defalias
@@ -19,9 +18,9 @@
 )
 
 (deflayer base
-  @cap @dollar @altgr 4
+  @cap @dollar @altgr 4 XX
 )
 
 (deflayer altgr
-  _ _ _ 5
+  _ _ _ 5 _
 )
