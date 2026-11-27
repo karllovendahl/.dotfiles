@@ -41,6 +41,13 @@ _theme_sync() {
 autoload -Uz add-zsh-hook
 add-zsh-hook precmd _theme_sync
 
+# Light or dark tuicr
+tuicr() {
+  local mode
+  mode=$(sed -n 's/^THEME_MODE="\(.*\)"$/\1/p' "$HOME/.config/theme/current/colors.sh" 2>/dev/null)
+  command tuicr ${mode:+--appearance=$mode} "$@"
+}
+
 ################### EXPORTS ######################
 
 export EDITOR="nvim"
