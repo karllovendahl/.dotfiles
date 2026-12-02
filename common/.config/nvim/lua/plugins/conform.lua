@@ -19,7 +19,8 @@ conform.setup({
     sh = { "shfmt" },
     bash = { "shfmt" },
     typst = { "typstyle" },
-    gdscript = { "gdscript-formatter"}
+    gdscript = { "gdscript-formatter"},
+    go = { "gofumpt" },
   },
   formatters = {},
   -- format_on_save = {
